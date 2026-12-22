@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.
 - iOS: the app no longer declares camera and photo library access it never used.
 - ARU detection clips always contain the call that triggered them. When several species started calling within seconds, a clip could be cut too late and miss it.
+- Chinese species common names continue to appear after the taxonomy source renames their locale key to `zh_CN`; the app's existing `common_name_zh-CN` column remains unchanged.
 
 ## [1.4.0] - 2026-12-01
 
