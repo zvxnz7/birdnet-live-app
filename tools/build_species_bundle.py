@@ -112,6 +112,9 @@ EXTRA_NAME_LOCALES = [
     "hr", "lt", "fa", "cy", "et",
 ]
 
+# Upstream taxonomy JSON locale keys that differ from the CSV column suffixes.
+COMMON_NAME_SOURCE_LOCALE_ALIASES = {"zh-CN": "zh_CN"}
+
 # Directories
 IMAGE_CACHE_DIR = TOOLS_DIR / ".cache" / "species_images"
 IMAGE_OUTPUT_DIR = ROOT / "assets" / "species_images"
@@ -534,6 +537,9 @@ def rebuild_taxonomy_csv(entries: list[dict]) -> int:
         entry = item["entry"]
         override = item["override"] or {}
         cn_map = dict(entry.get("common_names") or {})
+        for output_locale, source_locale in COMMON_NAME_SOURCE_LOCALE_ALIASES.items():
+            if source_locale in cn_map:
+                cn_map[output_locale] = cn_map[source_locale]
         cn_map.update(override.get("common_names") or {})
         img_info = entry.get("image") or {}
 
